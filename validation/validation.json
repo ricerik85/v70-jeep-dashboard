@@ -1,0 +1,209 @@
+{
+  "passed": true,
+  "cases": {
+    "positive-022a": {
+      "value": 4930,
+      "updated": 300,
+      "status": 0,
+      "raw": 85,
+      "nrc": 0,
+      "reason": 0
+    },
+    "positive-069e": {
+      "value": 340,
+      "updated": 400,
+      "status": 0,
+      "raw": 85,
+      "nrc": 0,
+      "reason": 0
+    },
+    "positive-069f": {
+      "value": 21,
+      "updated": 500,
+      "status": 0,
+      "raw": 85,
+      "nrc": 0,
+      "reason": 0
+    },
+    "positive-5043": {
+      "value": 45,
+      "updated": 600,
+      "status": 0,
+      "raw": 85,
+      "nrc": 0,
+      "reason": 0
+    },
+    "positive-04fe": {
+      "value": 45,
+      "updated": 700,
+      "status": 0,
+      "raw": 85,
+      "nrc": 0,
+      "reason": 0
+    },
+    "timeout": {
+      "result": {
+        "value": -2147483648,
+        "updated": 340,
+        "status": 1,
+        "raw": 0,
+        "nrc": 0,
+        "reason": 1
+      },
+      "delay_ticks": 40
+    },
+    "negative": {
+      "result": {
+        "value": -2147483648,
+        "updated": 300,
+        "status": 3,
+        "raw": 0,
+        "nrc": 49,
+        "reason": 0
+      },
+      "delay_ticks": 0
+    },
+    "pending": {
+      "result": {
+        "value": -2147483648,
+        "updated": 340,
+        "status": 2,
+        "raw": 0,
+        "nrc": 120,
+        "reason": 0
+      },
+      "delay_ticks": 40
+    },
+    "truncated": {
+      "result": {
+        "value": -2147483648,
+        "updated": 340,
+        "status": 4,
+        "raw": 0,
+        "nrc": 0,
+        "reason": 9
+      },
+      "delay_ticks": 40
+    },
+    "wrong-ecu": {
+      "result": {
+        "value": -2147483648,
+        "updated": 340,
+        "status": 1,
+        "raw": 0,
+        "nrc": 0,
+        "reason": 10
+      },
+      "delay_ticks": 40
+    },
+    "wrong-did": {
+      "result": {
+        "value": -2147483648,
+        "updated": 340,
+        "status": 1,
+        "raw": 0,
+        "nrc": 0,
+        "reason": 13
+      },
+      "delay_ticks": 40
+    },
+    "multiframe": {
+      "result": {
+        "value": -2147483648,
+        "updated": 340,
+        "status": 4,
+        "raw": 0,
+        "nrc": 0,
+        "reason": 8
+      },
+      "delay_ticks": 40
+    },
+    "zero-value": {
+      "result": {
+        "value": 0,
+        "updated": 300,
+        "status": 0,
+        "raw": 0,
+        "nrc": 0,
+        "reason": 0
+      },
+      "delay_ticks": 0
+    },
+    "transmit-timeout": {
+      "delay_ticks": 40
+    },
+    "disconnected": {
+      "generic_poller_called": true,
+      "custom_transmissions": 0
+    },
+    "extended": {
+      "generic_poller_called": true,
+      "custom_transmissions": 0
+    },
+    "other-protocol": {
+      "generic_poller_called": true,
+      "custom_transmissions": 0
+    },
+    "discovery": {
+      "generic_poller_called": true,
+      "custom_transmissions": 0
+    },
+    "command-active": {
+      "generic_poller_called": true,
+      "custom_transmissions": 0
+    },
+    "state-blocked": {
+      "generic_poller_called": true,
+      "custom_transmissions": 0
+    },
+    "throttle-and-expiry": {
+      "throttle": true,
+      "expiry_image": "probe-stale.png"
+    },
+    "mode13-redirect": {
+      "active_mode": 12
+    },
+    "disconnect-reconnect-render": {
+      "passed": true
+    },
+    "pending-flood": {
+      "received_frames": 40,
+      "status": 2,
+      "delay_ticks": 40
+    },
+    "unrelated-flood": {
+      "received_frames": 40,
+      "status": 1,
+      "delay_ticks": 40
+    },
+    "late-positive": {
+      "received_frames": 1,
+      "status": 1,
+      "delay_ticks": 0
+    },
+    "leave-page": {
+      "received_frames": 1,
+      "status": 1,
+      "delay_ticks": 0
+    },
+    "generation-change": {
+      "received_frames": 1,
+      "status": 1,
+      "delay_ticks": 0
+    },
+    "tick-wrap": {
+      "passed": true
+    },
+    "actual-queue-builder": {
+      "queue": [
+        5,
+        19,
+        137
+      ],
+      "cache_preserved": true
+    }
+  },
+  "decoded_sha256": "f421f5bf8ed111cd9bc858664d3f0f7bc787cae5d778e90fa0f84188dc5ae841",
+  "scope": "Compiled Thumb code with real stock sender, raw receiver, staging and filters. LCD, CAN HAL, scheduler delay, tick and generic polling are simulated.",
+  "hardware_tested": false
+}

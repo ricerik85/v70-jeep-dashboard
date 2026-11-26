@@ -1,0 +1,177 @@
+{
+  "status": "passed_bounded_offline_review",
+  "scope": "Code, relocations, write ranges, ABI and stack review. No physical device, network or firmware write.",
+  "sha256": {
+    "jeep_probe.c": "d929538be35eb2c8bc6c67ab97a8c69e04beea01f0a87da0e923d837eb22c7f9",
+    "build.py": "4f8d440281dc1ef71b126953454f05a9de1885c622390826983442f5bbca6d9a",
+    "jeep_probe.o": "e6e62d806b8e09c250825e10c45c73249a1b9ae713e6571b6c0361f2f285279f",
+    "jeep_mode22.o": "63dba1f7414032e035dadbcd2ba7e46184228b97ddb1b7a246b3fc0f12b8f96f",
+    "V70-Jeep-B03.decoded.rom": "f421f5bf8ed111cd9bc858664d3f0f7bc787cae5d778e90fa0f84188dc5ae841"
+  },
+  "base_decoded_sha256": "f362064c32b812b6649d085039a303984f3124b5955ed80c4e951b077c2cfd17",
+  "code_layout": {
+    "regions": [
+      {
+        "start": "0x0800f6f4",
+        "end_exclusive": "0x0800ff88",
+        "bytes": 2196
+      },
+      {
+        "start": "0x08010130",
+        "end_exclusive": "0x08010624",
+        "bytes": 1268
+      }
+    ],
+    "module_bytes": 2959,
+    "changed_bytes": 3274,
+    "integration_hooks": [
+      {
+        "address": "0x08010640",
+        "target": "0x0800f6f4",
+        "meaning": "Mode13 dispatch enters B03, which normalizes mode 13 to 12."
+      },
+      {
+        "address": "0x08018172",
+        "target": "0x0800fc34",
+        "meaning": "Communication loop invokes wrapper; wrapper first calls original generic poller."
+      }
+    ],
+    "checks": [
+      "Every changed byte lies inside the two approved code regions or the two four-byte integration hooks.",
+      "First 512 vector/startup bytes are unchanged.",
+      "UI initializer between 0x0800ff88 and 0x08010130 is unchanged.",
+      "Dispatcher is unchanged except the mode 13 hook.",
+      "Object sections and independently validated relocations reconstruct every decoded ROM byte.",
+      "Capstone confirmed all 16 relocated BL targets and both integration BL targets.",
+      "All 24 ABS32 relocations equal section or symbol target plus original object addend."
+    ],
+    "reference_limits": "The earlier code-space scan found no surviving genuine references into the removed single-value routine beyond its now-patched dispatch call. Computed jumps or aliases are not formally proven absent."
+  },
+  "memory_clear_abi": {
+    "symbol": "__aeabi_memclr",
+    "address": "0x08006222",
+    "arguments": "r0 destination, r1 byte count",
+    "implementation": "Forces r2 to zero, then branches to byte fill 0x08006214. No local stack use.",
+    "offline_execution_cases": 36,
+    "lengths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      16,
+      78,
+      80
+    ],
+    "destination_alignments": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "exact_write_bounds": true,
+    "preserved_registers": "r4 through r11 and SP",
+    "call_sites": [
+      "0x0800fb26",
+      "0x0800fb3a"
+    ]
+  },
+  "shared_state": {
+    "base": "0x20004174",
+    "bytes_used": 88,
+    "reclaimed_capacity_bytes": 180,
+    "layout": "28-byte header followed by five 12-byte sample records.",
+    "initialization": "Initialization occurs only with an invalid tag, inside a short PRIMASK-preserving critical section. Records become unavailable before the valid tag is published. Ordinary page redraw preserves acquisition state.",
+    "publication": "Disconnect and result publication use matched odd/even revision changes under short PRIMASK-preserving critical sections. Result commit rechecks tag, generation and page mode inside the lock.",
+    "zero_state": "JEEP_VALUE equals zero, so the nonzero valid tag remains necessary before interpreting cleared records."
+  },
+  "resolved_findings": [
+    {
+      "finding": "Disconnect publication previously incremented revision only once, potentially leaving odd parity across reconnect.",
+      "resolution": "Current source increments before and after record changes inside a critical section."
+    },
+    {
+      "finding": "Resetting shared acquisition state on every page redraw introduced a competing writer and possible generation reuse.",
+      "resolution": "Current source initializes only for an invalid tag and protects initialization and publication. Ordinary redraw no longer resets acquisition state."
+    }
+  ],
+  "stack": {
+    "local_frames_bytes": {
+      "jeep_dash": 312,
+      "jeep_poll": 160,
+      "jeep_parse_raw": 24,
+      "number": 36
+    },
+    "ui": {
+      "task_empty_sp": "0x20001fd8",
+      "renderer_entry_sp": "0x20001f98",
+      "inferred_bottom": "0x20001038",
+      "inferred_window_bytes": 4000,
+      "preexisting_frames_bytes": 64,
+      "executed_case": "All-values UI using actual queue builder, stock formatters and font code with simulated display and flash access.",
+      "observed_depth_from_renderer_entry_bytes": 1180,
+      "including_hidden_peripheral_depth_bytes": 1184,
+      "deepest_observed_pc": "0x0801253c",
+      "context_reserve_bytes": 68,
+      "remaining_bytes": 2684,
+      "guard_intact": true,
+      "sp_restored": true
+    },
+    "communication": {
+      "task_entry": "0x0801cf00",
+      "task_empty_sp": "0x20001038",
+      "wrapper_entry_sp": "0x20001000",
+      "inferred_bottom": "0x20000438",
+      "inferred_window_bytes": 3072,
+      "preexisting_frames_bytes": 56,
+      "bottom_evidence": "Adjacent priority 4 task is created at 0x0800dc66 with top word 0x20000434. Priority 5 communication top word is 0x20001034. No linker allocation symbol is available.",
+      "executed_case": "Actual original generic CAN poll followed by B03 enhanced oil-pressure transaction. CAN HAL, clock and delay were intercepted; generic poller and transport routines executed.",
+      "captured_request_payloads": [
+        "02 01 05",
+        "03 22 02 2a"
+      ],
+      "enhanced_result": {
+        "value": 4930,
+        "unit": "PSI_X100",
+        "status": "VALUE"
+      },
+      "observed_and_adjusted_depth_from_wrapper_entry_bytes": 360,
+      "deepest_observed_pc": "0x0800c160",
+      "depth_components_bytes": {
+        "wrapper": 160,
+        "original_generic_poller": 88,
+        "transport_dispatcher": 40,
+        "normalized_receiver": 40,
+        "raw_receiver": 32
+      },
+      "context_reserve_bytes": 68,
+      "remaining_bytes": 2588,
+      "guard_intact": true,
+      "sp_restored": true,
+      "static_normal_transport_ceiling_from_wrapper_entry_bytes": 392,
+      "static_ceiling_components_bytes": {
+        "wrapper": 160,
+        "original_generic_poller": 88,
+        "transport_dispatcher": 40,
+        "normalized_receiver": 40,
+        "flow_control_sender": 40,
+        "delay_scheduler": 24
+      },
+      "remaining_after_static_transport_ceiling_bytes": 2556,
+      "static_ceiling_scope": "Normal CAN transport chains including delayed receive and delayed ISO-TP flow-control send. This does not bound every generic PID postprocessing path."
+    },
+    "limits": [
+      "Stack boundaries are inferred from adjacent static task tops, not recovered linker allocation symbols.",
+      "Normal CAN and all-values display paths were exercised; non-CAN generic paths and long-uptime bootloader callback branches were not bounded by these tests.",
+      "The wrapper retains its 160-byte frame while the stock generic poller executes.",
+      "The 68-byte reserve covers a basic exception frame, alignment and software-saved registers. Arbitrary interrupt nesting and physical scheduler behavior were not exercised."
+    ]
+  },
+  "blocking_findings": [],
+  "remaining_limits": [
+    "This review does not establish support, scaling or factory-gauge equivalence for any candidate DID on the specific vehicle.",
+    "No physical hardware timing, display performance, bus interaction or recovery behavior was tested.",
+    "Additional source or binary edits invalidate the pinned review until the changed behavior is checked again."
+  ]
+}

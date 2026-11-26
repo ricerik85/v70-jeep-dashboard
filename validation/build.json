@@ -1,0 +1,280 @@
+{
+  "build": "B03 Jeep diagnostic",
+  "base_sha256": "f362064c32b812b6649d085039a303984f3124b5955ed80c4e951b077c2cfd17",
+  "decoded_sha256": "f421f5bf8ed111cd9bc858664d3f0f7bc787cae5d778e90fa0f84188dc5ae841",
+  "module_bytes": 2959,
+  "regions": [
+    [
+      "0x800f6f4",
+      "0x800ff88"
+    ],
+    [
+      "0x8010130",
+      "0x8010624"
+    ]
+  ],
+  "cursors": [
+    "0x800ff7c",
+    "0x801043a"
+  ],
+  "sections": {
+    "0:.text.jeep_poll": {
+      "address": "0x800fc34",
+      "bytes": 716
+    },
+    "0:.text.entry": {
+      "address": "0x800f6f4",
+      "bytes": 1344
+    },
+    "0:.text.number": {
+      "address": "0x8010394",
+      "bytes": 86
+    },
+    "0:.rodata.str1.1": {
+      "address": "0x80102ac",
+      "bytes": 231
+    },
+    "0:.rodata..L__const.jeep_dash.labels": {
+      "address": "0x8010404",
+      "bytes": 20
+    },
+    "0:.rodata..L__const.jeep_dash.statuses": {
+      "address": "0x8010418",
+      "bytes": 20
+    },
+    "0:.rodata..L__const.jeep_dash.value": {
+      "address": "0x800ff64",
+      "bytes": 24
+    },
+    "1:.text.jeep_profile_for": {
+      "address": "0x80103ec",
+      "bytes": 24
+    },
+    "1:.text.jeep_parse_raw": {
+      "address": "0x8010130",
+      "bytes": 380
+    },
+    "1:.text.OUTLINED_FUNCTION_0": {
+      "address": "0x801042c",
+      "bytes": 14
+    },
+    "1:.rodata.profiles": {
+      "address": "0x800ff00",
+      "bytes": 100
+    }
+  },
+  "symbols": {
+    "__aeabi_memclr": "0x8006223",
+    "number": "0x8010395",
+    "jeep_poll": "0x800fc35",
+    "jeep_dash": "0x800f6f5",
+    "profiles": "0x800ff00",
+    "OUTLINED_FUNCTION_0": "0x801042d",
+    "jeep_profile_for": "0x80103ed",
+    "jeep_parse_raw": "0x8010131"
+  },
+  "relocations": [
+    {
+      "at": "0x800fd0e",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x80103ed"
+    },
+    {
+      "at": "0x800fda4",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x8010131"
+    },
+    {
+      "at": "0x800fdee",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x8010131"
+    },
+    {
+      "at": "0x800f98e",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x8010395"
+    },
+    {
+      "at": "0x800f9de",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x8010395"
+    },
+    {
+      "at": "0x800fb26",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x8006223"
+    },
+    {
+      "at": "0x800fb3a",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x8006223"
+    },
+    {
+      "at": "0x800fbf8",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fbfc",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc04",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc0c",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc10",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc18",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x800ff64"
+    },
+    {
+      "at": "0x800fc1c",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc20",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x8010404"
+    },
+    {
+      "at": "0x800fc24",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc28",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x8010418"
+    },
+    {
+      "at": "0x800fc2c",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x800fc30",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010404",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010408",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x801040c",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010410",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010414",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010418",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x801041c",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010420",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010424",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010428",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x80102ac"
+    },
+    {
+      "at": "0x8010400",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x800ff00"
+    },
+    {
+      "at": "0x8010184",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x80101d2",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x80101ee",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x80101fe",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x801024c",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x8010254",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x801025c",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x8010298",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x80102a0",
+      "kind": "TYPE.ARM_THM_CALL",
+      "target": "0x801042d"
+    },
+    {
+      "at": "0x80102a8",
+      "kind": "TYPE.ARM_ABS32",
+      "target": "0x800ff00"
+    }
+  ],
+  "changed_bytes": 3274,
+  "hardware_tested": false
+}

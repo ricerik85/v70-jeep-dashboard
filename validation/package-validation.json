@@ -1,0 +1,13 @@
+{
+  "build": "B03 Jeep diagnostic",
+  "hardware": "KW206RSAT subtype 4.5",
+  "package_bytes": 106544,
+  "sha256": "bd19ea70088a88b129916382453543bfda11314e5633a424fc427428b380a6ba",
+  "decoded_sha256": "f421f5bf8ed111cd9bc858664d3f0f7bc787cae5d778e90fa0f84188dc5ae841",
+  "roundtrip_verified": true,
+  "checksum_verified": true,
+  "hardware_tested": false,
+  "installed": false,
+  "resources": "Stock FLASH 1.0.4",
+  "tests": 30
+}

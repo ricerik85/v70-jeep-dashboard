@@ -1,0 +1,72 @@
+# Local firmware inputs, extracted resources and packaged images
+*.rom
+*.fls
+*.bin
+*.hex
+*.zip
+firmware-originals/
+
+# Build products and native test executables
+*.o
+*.a
+*.so
+*.dylib
+*.elf
+*.map
+*.dSYM/
+test_jeep_mode22
+
+# Python environments and caches
+.venv/
+venv/
+env/
+analysis-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local observations, configuration and credentials
+*.jsonl
+*.log
+device*.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+local-config.json
+credentials.json
+
+# Photographs, screenshots and local render output
+photos/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.heif
+*.webp
+*.gif
+*.mov
+*.mp4
+
+# Rebuild output; reviewed reports live in validation/
+/work/v70/firmware-analysis/round2/candidate-b03/build.json
+/work/v70/firmware-analysis/round2/candidate-b03/validation.json
+/work/v70/firmware-analysis/round2/candidate-b03/package-validation.json
+/work/v70/jeep-research/embedded/validation.json
+/work/v70/firmware-analysis/round2/decode-validation.json
+/work/v70/firmware-analysis/round2/*.footer.bin
+/work/v70/firmware-analysis/round2/*.strings.txt
+/work/v70/firmware-analysis/round2/rom/emulator-validation.json
+/work/b03-rebuild-check/
+/outputs/
+
+# Platform metadata
+.DS_Store
+._*
+__MACOSX/

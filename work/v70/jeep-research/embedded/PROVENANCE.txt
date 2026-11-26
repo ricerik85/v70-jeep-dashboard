@@ -1,0 +1,20 @@
+Profile definitions and expected fixture values derive from:
+OBDb/Jeep-Grand-Cherokee, licensed under CC-BY-SA-4.0.
+https://github.com/OBDb/Jeep-Grand-Cherokee
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Selected 2021 fixture directory:
+https://github.com/OBDb/Jeep-Grand-Cherokee/tree/main/tests/test_cases/2021/commands
+
+Selected fixture files:
+7E0.7E8.22022A.yaml
+7E0.7E8.22069E.yaml
+7E0.7E8.22069F.yaml
+7E1.7E9.225043.yaml
+7E1.7E9.2204FE.yaml
+
+Adaptations here include integer scaled units, explicit raw-record validation,
+typed outcomes and a C fixture representation. The corresponding local YAML
+files are preserved in the parent fixtures directory. The recorded 2021
+examples do not identify engine or WK/WL platform. Vehicle support, sensor
+meaning and conversion must be verified on the intended vehicle before use.
